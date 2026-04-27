@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Emotion & Confidence Analyzer</title>
+</head>
+<body>
+    <h1>Interview Emotion & Confidence Analyzer</h1>
+    <p>Camera will start below:</p>
+    <img src="{{ url_for('video') }}" width="640" height="480">
+
+    <br><br>
+    <button onclick="getConfidence()">🎤 Analyze Confidence</button>
+<p id="confidenceResult"></p>
+
+<script>
+    function getConfidence() {
+        // Add a timestamp to avoid browser caching
+        fetch('/audio?ts=' + new Date().getTime())
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("confidenceResult").innerText = data;
+            })
+            .catch(error => {
+                document.getElementById("confidenceResult").innerText = "Error: " + error;
+            });
+    }
+</script>
+
+
+</body>
+</html>
